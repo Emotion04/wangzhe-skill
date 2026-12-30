@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Gaming",
+      "description": "Honor of Kings (王者荣耀) build analysis from an offline data snapshot.",
+      "skills": [
+        "wzry-builds"
+      ]
+    }
+  ]
+}
