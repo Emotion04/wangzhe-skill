@@ -14,7 +14,7 @@ def main():
     parser.add_argument('--limit', type=int, default=12)
     args = parser.parse_args()
     version = json.loads((DATA / 'version.json').read_text(encoding='utf8'))
-    print('快照', version['snapshot'], '游戏版本', version.get('patch') or '未核实')
+    print('快照', version['snapshot'], *(('游戏版本', version['patch']) if version.get('patch') else ()))
     kinds = ['item', 'hero'] if args.mode == 'find' else [args.mode]
     records = []
     for kind in kinds:
