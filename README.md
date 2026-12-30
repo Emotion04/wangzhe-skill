@@ -78,25 +78,6 @@ curl -L "https://gh-proxy.com/https://github.com/Emotion04/wangzhe-skill/archive
 
 Agent 应自动触发 `wzry-builds` 技能并给出带快照日期的结论。也可以在对话中手动调用 `/wzry-builds`（Claude Code）。
 
-### 方式四：手机版（没有 Agent，只有手机 AI）
-
-不需要 Agent，把 `mobile/` 目录下的 Markdown 文件作为附件发给手机 AI（豆包 / Kimi / DeepSeek / ChatGPT 等），直接提问即可：
-
-| 文件 | 内容 | 大小 | 适合 |
-| --- | --- | --- | --- |
-| `王者荣耀出装分析-完整版.md` | 规则 + 全部装备 + 全部英雄 | 约 367 KB | 上下文足够的 AI，一次上传最省事 |
-| `王者荣耀出装分析-装备.md` | 规则 + 全部装备 | 约 41 KB | 只问装备对比、性价比 |
-| `王者荣耀出装分析-英雄-上.md` / `-中.md` / `-下.md` | 规则 + 各 49 位英雄 | 约 103–120 KB | 手机 AI 上下文较小，按英雄所在分段上传 |
-| `使用说明.md` | 文件清单与用法 | 约 2 KB | 给手机用户的说明 |
-
-也可以把 raw 链接发给支持联网读取的 AI（GitHub 被墙时用 gh-proxy 镜像前缀）：
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/Emotion04/wangzhe-skill/main/mobile/王者荣耀出装分析-完整版.md
-```
-
-文件名含中文，部分客户端需要 URL 编码；直接上传文件更稳妥。数据更新后运行 `python -X utf8 scripts/build_mobile.py` 重新生成。
-
 ## 使用示例
 
 | 你可以这样问 | Skill 会做什么 |
@@ -121,15 +102,13 @@ https://gh-proxy.com/https://raw.githubusercontent.com/Emotion04/wangzhe-skill/m
 wangzhe-skill/
 ├── SKILL.md               # 技能入口（frontmatter + 核心指令）
 ├── scripts/
-│   ├── query.py           # 查询脚本：item / hero / find 三种模式
-│   └── build_mobile.py    # 生成手机版 Markdown
+│   └── query.py           # 查询脚本：item / hero / find 三种模式
 ├── references/
 │   └── rules.md           # 常规模式计算口径与规则
 ├── assets/
 │   ├── heroes.jsonl       # 英雄技能与系数（每行一个实体）
 │   ├── items.jsonl        # 装备属性与价格
 │   └── version.json       # 快照元数据与文件校验和
-├── mobile/                # 手机版 Markdown（上传给手机 AI 使用）
 ├── skills.sh.json         # skills.sh 分组配置
 ├── README.md
 └── LICENSE
