@@ -3,10 +3,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![npx install](https://img.shields.io/badge/npx_skills_add-wangzhe--skill-blue?logo=npm)](https://www.npmjs.com/package/skills)
 
-一个面向 AI Agent 的《王者荣耀》国服常规模式出装分析 Skill。内置全英雄技能数据与装备数据快照，让 Agent 根据**技能加成、装备属性、当前预算**回答：
+一个面向 AI Agent 的《王者荣耀》分析 Skill。内置全英雄技能数据与装备数据，让 Agent 根据**技能加成、装备属性、当前预算**回答：
 
-- 这件装备和那件装备买哪个更划算？（如「吕布买日冕还是巨剑」）
-- 某个英雄该出攻击还是出肉？技能吃额外攻击还是额外生命？
+- 这件装备和那件装备买哪个更划算？（如「吕布先出破军还是苍穹?」）
+- 某个英雄该出攻击还是出肉？买什么装备收益更高？什么样的出装顺序性价比最高？
 - 装备性价比如何？多少钱买什么最赚？购买临界点在哪？
 
 > 数据为**离线快照**（2026-12-30 采集），不联网、不查实时胜率与战绩，仅覆盖国服常规模式。
@@ -15,7 +15,15 @@
 
 需要 Node.js >= 22.20（`npx skills` 命令由 [skills CLI](https://www.npmjs.com/package/skills) 提供）。
 
-### 方式一：npx 安装（推荐）
+### 方式一：让 Agent 安装（推荐）
+
+复制以下提示词给你的Agent（claude、codex、Antigravity、workbuddy、豆包工作...）。
+***然后就ok了，不需要再往下看。***
+
+> 阅读仓库 https://github.com/Emotion04/wangzhe-skill/ 并安装，不是一个人的王者，而是团队的荣耀！一起讨论研究！
+
+
+### 方式二：npx 安装（推荐）
 
 ```bash
 # 安装到当前项目（写入 .claude/skills/ 等对应 Agent 目录）
@@ -24,13 +32,11 @@ npx skills add Emotion04/wangzhe-skill --skill wzry-builds
 # 全局安装（写入 ~/.claude/skills/，所有项目可用）
 npx skills add Emotion04/wangzhe-skill --skill wzry-builds -g
 
-# 指定 Agent（claude-code / codex / cursor / opencode 等）
-npx skills add Emotion04/wangzhe-skill --skill wzry-builds -a claude-code
 ```
 
 安装时若提示选择 Agent，按你正在使用的工具选择即可。
 
-### 方式二：国内镜像安装（GitHub 被墙时）
+### 方式三：国内镜像安装（GitHub 被墙时）
 
 `npx skills` 支持直接传入任意 Git URL。把 GitHub 地址拼在 `gh-proxy` 镜像前缀后即可，其余参数不变：
 
@@ -53,7 +59,7 @@ npx --registry=https://registry.npmmirror.com skills add "https://gh-proxy.com/h
 
 > `gh-proxy.com`、`ghproxy.net` 均为第三方公益镜像，可用性可能变化；一个不通换另一个即可。
 
-### 方式三：手动安装（无需 npx）
+### 方式四：手动安装（无需 npx）
 
 ```bash
 # 直接下载 zip（镜像）
@@ -82,18 +88,16 @@ Agent 应自动触发 `wzry-builds` 技能并给出带快照日期的结论。�
 
 | 你可以这样问 | Skill 会做什么 |
 | --- | --- |
-| 吕布买日冕还是巨剑？ | 对比同预算装备的面板收益与差额，给出反转条件 |
-| 帽子多少法强超过天书？ | 读取技能系数与被动规则，计算购买临界点 |
-| 吕布出攻击还是出肉？ | 按技能加成（额外攻击 / 额外生命）判断收益方向 |
+| 吕布出破魔刀还是魔女？ | 对比同预算装备的面板收益与差额，给出反转条件 |
+| 王昭君出帽子还是天书？ | 读取技能系数与被动规则，计算购买临界点 |
+| 性价比最高的几件攻击装备是什么？ | 按装备与装备价格判断最高性价比的装备 |
 | 碎星锤和暗影战斧哪个穿透更高？ | 按固定穿透 / 比例穿透公式计算交点 |
-| 帮我找带穿透的装备 | 在装备与英雄中检索候选名称 |
+| 小乔伤害最大化的出装是什么 | 结合小乔的技能加成计算性价比最高以及伤害最高的出装 |
 
 ## 数据与边界
 
-- **快照日期**：2026-12-30（`assets/version.json` 中的 `snapshot`）。
+- **快照日期**：2026-12-29 （S46赛季）
 - **数据规模**：141 位英雄、123 件装备、574 个技能、762 条结构化系数。
-- **数据来源**：王者荣耀官网（`pvp.qq.com`）英雄与装备页面。
-- **不适用**：国际服、其他游戏、实时胜率、账号战绩、版本最新改动（可让 Agent 按你提供的新数值单独试算，不会改包内数据）。
 - **运行依赖**：查询脚本 `scripts/query.py` 仅需 Python 3.9+ 标准库；无法运行 Python 时 Agent 会直接检索 `assets/*.jsonl`。
 
 ## 仓库结构
